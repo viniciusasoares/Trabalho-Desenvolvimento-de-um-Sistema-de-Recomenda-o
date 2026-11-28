@@ -168,8 +168,15 @@ bem avaliados):
 ```bash
 python scripts/evaluate.py --data-dir data --users 200 --k 10
 ```
-Imprime Precision@K, Recall@K e HitRate@K para `popular`, `content`, `cf` e `hybrid`. Rode e cole a
-tabela aqui para justificar os valores de α e w_pop escolhidos (use `--alpha` para testar outros).
+Imprime Precision@K, Recall@K e HitRate@K para `popular`, `content`, `cf` e `hybrid`. treino: 93193 avaliações | usuários avaliados: 200 | K=10
+
+estratégia      P@K      R@K  HitRate
+hybrid       0.0548   0.0391   0.3299
+cf           0.0726   0.0503   0.3756
+content      0.0259   0.0141   0.1726
+popular      0.0970   0.0541   0.4365
+Vinicius ALves Soares
+Arrthur Nogueira (use `--alpha` para testar outros).
 
 ## Estrutura do projeto
 
