@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.idea/
+.vscode/
+# dataset e banco são gerados em tempo de execução
+data/*
+!data/.gitkeep
+*.db

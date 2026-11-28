@@ -1,0 +1,27 @@
+services:
+  api:
+    build:
+      context: .
+      target: runtime
+    ports:
+      - "8000:8000"
+    environment:
+      DATA_DIR: /app/data
+      AUTO_DOWNLOAD: "true"      # baixa o MovieLens na 1ª execução
+      HYBRID_ALPHA: "0.7"        # peso do filtro colaborativo (0 a 1)
+      POPULARITY_WEIGHT: "0.1"
+    volumes:
+      - recommender-data:/app/data   # dataset + banco SQLite persistem entre execuções
+    restart: unless-stopped
+
+  # docker compose --profile test run --rm tests
+  tests:
+    profiles: ["test"]
+    build:
+      context: .
+      target: test
+    environment:
+      AUTO_DOWNLOAD: "false"
+
+volumes:
+  recommender-data:
